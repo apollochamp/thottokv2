@@ -374,8 +374,8 @@ export function ThottokGame() {
                                     </span>
                                   ) : null}
                                 </span>
-                                <p className="mt-2 text-sm font-medium">{drop.label}</p>
-                                <p className="text-xs text-muted">{used ? "Posted" : kind}</p>
+                                <p className="mt-2 text-sm font-medium">{drop.id}</p>
+                                <p className="text-xs text-muted">{used ? "Posted" : drop.label}</p>
                               </button>
                             );
                           })}

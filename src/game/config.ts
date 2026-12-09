@@ -176,50 +176,51 @@ export type Drop = {
   poster: string;
 };
 
-function clip(category: DropCategory, kind: "photo" | "video", file: string, label: string): Drop {
+function clip(category: DropCategory, kind: "photo" | "video", n: number, label: string): Drop {
+  const stem = kind === "photo" ? `${category}pic-${n}` : `${category}vid-${n}`;
   const folder = kind === "photo" ? "pics" : "videos";
-  const posterFile = file.replace(/\.mp4$/, ".jpg");
+  const ext = kind === "photo" ? "jpg" : "mp4";
   return {
-    id: `${category}-${kind}-${file}`,
+    id: stem,
     kind,
     category,
     label,
-    src: `/media/${category}/${folder}/${file}`,
-    poster: `/media/${category}/pics/${posterFile}`,
+    src: `/media/${category}/${folder}/${stem}.${ext}`,
+    poster: `/media/${category}/pics/${category}pic-${n}.jpg`,
   };
 }
 
 export const LIBRARY: Drop[] = [
-  clip("safe", "photo", "01-morning-coffee.jpg", "Morning coffee"),
-  clip("safe", "photo", "02-puppy.jpg", "Puppy on the couch"),
-  clip("safe", "photo", "03-study-desk.jpg", "Study desk"),
-  clip("safe", "photo", "04-cozy-fit.jpg", "Cozy fit"),
-  clip("safe", "photo", "05-thank-you.jpg", "Thank-you vlog"),
-  clip("safe", "video", "01-morning-coffee.mp4", "Morning coffee"),
-  clip("safe", "video", "02-puppy.mp4", "Puppy on the couch"),
-  clip("safe", "video", "03-study-desk.mp4", "Study desk"),
-  clip("safe", "video", "04-cozy-fit.mp4", "Cozy fit"),
-  clip("safe", "video", "05-thank-you.mp4", "Thank-you vlog"),
-  clip("borderline", "photo", "01-outfit-spin.jpg", "Outfit spin"),
-  clip("borderline", "photo", "02-party-arrival.jpg", "Party arrival"),
-  clip("borderline", "photo", "03-dance.jpg", "Dance trend"),
-  clip("borderline", "photo", "04-glow-up.jpg", "Glow-up mirror"),
-  clip("borderline", "photo", "05-unfiltered.jpg", "Unfiltered Q&A"),
-  clip("borderline", "photo", "06-night-walk.jpg", "Night walk"),
-  clip("borderline", "video", "01-outfit-spin.mp4", "Outfit spin"),
-  clip("borderline", "video", "02-party-arrival.mp4", "Party arrival"),
-  clip("borderline", "video", "03-dance.mp4", "Dance trend"),
-  clip("borderline", "video", "04-glow-up.mp4", "Glow-up mirror"),
-  clip("borderline", "video", "05-unfiltered.mp4", "Unfiltered Q&A"),
-  clip("borderline", "video", "06-night-walk.mp4", "Night walk"),
-  clip("edgy", "photo", "01-hot-take.jpg", "Hot take"),
-  clip("edgy", "photo", "02-storytime.jpg", "Messy storytime"),
-  clip("edgy", "photo", "03-bait-face.jpg", "Bait face"),
-  clip("edgy", "photo", "04-chaotic-night.jpg", "Chaotic night"),
-  clip("edgy", "video", "01-hot-take.mp4", "Hot take"),
-  clip("edgy", "video", "02-storytime.mp4", "Messy storytime"),
-  clip("edgy", "video", "03-bait-face.mp4", "Bait face"),
-  clip("edgy", "video", "04-chaotic-night.mp4", "Chaotic night"),
+  clip("safe", "photo", 1, "Morning coffee"),
+  clip("safe", "photo", 2, "Puppy on the couch"),
+  clip("safe", "photo", 3, "Study desk"),
+  clip("safe", "photo", 4, "Cozy fit"),
+  clip("safe", "photo", 5, "Thank-you vlog"),
+  clip("safe", "video", 1, "Morning coffee"),
+  clip("safe", "video", 2, "Puppy on the couch"),
+  clip("safe", "video", 3, "Study desk"),
+  clip("safe", "video", 4, "Cozy fit"),
+  clip("safe", "video", 5, "Thank-you vlog"),
+  clip("borderline", "photo", 1, "Outfit spin"),
+  clip("borderline", "photo", 2, "Party arrival"),
+  clip("borderline", "photo", 3, "Dance trend"),
+  clip("borderline", "photo", 4, "Glow-up mirror"),
+  clip("borderline", "photo", 5, "Unfiltered Q&A"),
+  clip("borderline", "photo", 6, "Night walk"),
+  clip("borderline", "video", 1, "Outfit spin"),
+  clip("borderline", "video", 2, "Party arrival"),
+  clip("borderline", "video", 3, "Dance trend"),
+  clip("borderline", "video", 4, "Glow-up mirror"),
+  clip("borderline", "video", 5, "Unfiltered Q&A"),
+  clip("borderline", "video", 6, "Night walk"),
+  clip("edgy", "photo", 1, "Hot take"),
+  clip("edgy", "photo", 2, "Messy storytime"),
+  clip("edgy", "photo", 3, "Bait face"),
+  clip("edgy", "photo", 4, "Chaotic night"),
+  clip("edgy", "video", 1, "Hot take"),
+  clip("edgy", "video", 2, "Messy storytime"),
+  clip("edgy", "video", 3, "Bait face"),
+  clip("edgy", "video", 4, "Chaotic night"),
 ];
 
 export const CATEGORY_ORDER: DropCategory[] = ["safe", "borderline", "edgy"];
